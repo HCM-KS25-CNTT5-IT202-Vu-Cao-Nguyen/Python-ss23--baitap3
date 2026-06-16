@@ -1,0 +1,87 @@
+# RIKKEI AVIATION MANAGEMENT SYSTEM
+
+## 1. Cấu trúc thư mục dự án
+
+```text
+RikkeiAviation/
+│
+├── main.py
+│
+├── core/
+│   ├── __init__.py
+│   ├── logistics.py
+│   └── manager.py
+│
+├── utils/
+│   ├── __init__.py
+│   ├── time_helper.py
+│   └── file_helper.py
+│
+└── aviation_logs/
+```
+
+## 2. Tại sao không nên dùng from math import *
+
+Ví dụ:
+
+```python
+from math import *
+```
+
+Lệnh trên sẽ import toàn bộ hàm và hằng số từ thư viện math vào namespace hiện tại.
+
+### Tác hại
+
+#### Xung đột tên (Name Collision)
+
+```python
+from math import *
+
+def ceil(number):
+    return "Custom Function"
+```
+
+Lúc này rất khó xác định đang gọi hàm ceil của math hay hàm do lập trình viên tự viết.
+
+#### Ô nhiễm Namespace
+
+Toàn bộ hàm như:
+
+```python
+sqrt()
+ceil()
+floor()
+sin()
+cos()
+tan()
+```
+
+được đưa vào phạm vi hiện tại mặc dù nhiều hàm không được sử dụng.
+
+#### Khó đọc và bảo trì
+
+Khi gặp:
+
+```python
+ceil(15.8)
+```
+
+khó xác định hàm này đến từ module nào.
+
+### Cách import tốt hơn
+
+```python
+import math
+
+math.ceil(15.8)
+```
+
+Hoặc:
+
+```python
+from math import ceil
+
+ceil(15.8)
+```
+
+Cách này giúp mã nguồn rõ ràng, dễ bảo trì và tránh xung đột tên.
